@@ -363,7 +363,7 @@ footer{background:#111;color:#888;padding:56px 0 0}
       <div class="hero-grid">
         <div>
           <div class="hero-eyebrow">&#10024; Garden Tools</div>
-          <h1>Cook Smarter,<br>Live <em>Better</em></h1>
+          <h1>Grow Better,<br>Work <em>Honestly</em></h1>
           <p class="hero-sub">Garden tools built to last seasons. Honest materials, practical design, shipped worldwide.</p>
           <div class="hero-btns">
             <button class="btn btn-red" id="hero-shop">Shop Now &rarr;</button>
@@ -401,7 +401,7 @@ footer{background:#111;color:#888;padding:56px 0 0}
       <p class="sec-title">Why Choose Garden One?</p>
       <div class="why-grid">
         <div class="why-card">
-          <div class="why-icon">&#129381;</div>
+          <div class="why-icon">&#127793;</div>
           <div class="why-title">Quality First</div>
           <div class="why-desc">Every tool is built with steel and hardwood, tested in real garden conditions.</div>
         </div>
@@ -838,7 +838,14 @@ var PAY_HTML = [
 
 /* ── PRODUCTS ── */
 /* ⚠️ 8 produits triés par prix CROISSANT (règle compliance MidsUP gadget) */
-var C = 'imgs/';
+// Preserve GitHub Pages subdirectory base path even after pushState to '/'
+var BASE_PATH = (function(){
+  var p = window.location.pathname;
+  // Strip trailing file and keep directory
+  p = p.replace(/\/[^\/]*$/, '/');
+  return p;
+})();
+var C = BASE_PATH + 'imgs/';
 
 var products = [
   { id:1, tag:'digging', cat:'Hand Tools', name:'Weasel Trowel Hand Tool',
@@ -1240,7 +1247,7 @@ function wire() {
   var _el_hero_all=$('hero-all'); if(_el_hero_all) _el_hero_all.onclick = function(){ goTo('shop'); };
   // Hero image — use first product image
   var hi = $('hero-img');
-  if(hi) hi.appendChild(makeImg('imgs/hero.png', '🌱'));
+  if(hi) hi.appendChild(makeImg(BASE_PATH + 'imgs/hero.png', '🌱'));
   // Filter pills
   var pills = document.querySelectorAll('#filter-pills button');
   pills.forEach(function(pill) {
